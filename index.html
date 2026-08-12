@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>妊娠・出産・育児で使える制度 時系列マップ｜東京都在住・2026年8月版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F2F4F1;
+    --paper-2:#FFFFFF;
+    --ink:#1F2A2E;
+    --ink-60:#5C6A6E;
+    --ink-30:#A8B2B2;
+    --rule:#DCE0DA;
+
+    --c-kuni:#2C5C8A;      /* 国の制度 */
+    --c-to:#2F8574;        /* 東京都 */
+    --c-shiku:#6E5AA6;     /* 区市町村 */
+    --c-kaisha:#BB554D;    /* 勤務先・法律上の権利 */
+
+    --disp:"Shippori Mincho B1", serif;
+    --body:"Zen Kaku Gothic New", sans-serif;
+    --mono:"Roboto Mono", monospace;
+
+    --maxw:960px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation:none !important; transition:none !important;}
+  }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:15px;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 20px;}
+
+  /* ---------- header ---------- */
+  header.masthead{
+    padding:56px 0 34px;
+    border-bottom:1px solid var(--rule);
+    background:
+      linear-gradient(180deg, rgba(47,133,116,.07), rgba(47,133,116,0) 70%);
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.18em;
+    color:var(--ink-60);
+    text-transform:uppercase;
+    margin:0 0 14px;
+  }
+  h1{
+    font-family:var(--disp);
+    font-weight:700;
+    font-size:clamp(28px,5.4vw,46px);
+    line-height:1.32;
+    letter-spacing:.01em;
+    margin:0 0 18px;
+  }
+  h1 .thin{display:block; font-size:.52em; font-weight:500; color:var(--ink-60); letter-spacing:.04em; margin-top:10px;}
+  .lede{max-width:44em; margin:0; color:var(--ink-60);}
+
+  /* ---------- assumptions ---------- */
+  .assume{
+    margin:26px 0 0;
+    padding:18px 20px;
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+    border-left:3px solid var(--c-kaisha);
+  }
+  .assume h2{font-family:var(--body); font-size:13px; letter-spacing:.06em; margin:0 0 8px; color:var(--c-kaisha);}
+  .assume ul{margin:0; padding-left:1.2em; font-size:13.5px; color:var(--ink-60);}
+  .assume li{margin-bottom:4px;}
+
+  /* ---------- legend / filter ---------- */
+  .toolbar{
+    position:sticky; top:0; z-index:20;
+    background:rgba(242,244,241,.94);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--rule);
+    padding:12px 0;
+  }
+  .chips{display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
+  .chips .label{font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--ink-60); margin-right:4px;}
+  button.chip{
+    font-family:var(--body); font-size:12.5px; font-weight:500;
+    padding:5px 13px; border-radius:999px; cursor:pointer;
+    border:1px solid currentColor; background:transparent;
+    line-height:1.6; transition:background .15s, color .15s;
+  }
+  button.chip:focus-visible{outline:2px solid var(--ink); outline-offset:2px;}
+  button.chip[data-f="all"]{color:var(--ink);}
+  button.chip[data-f="kuni"]{color:var(--c-kuni);}
+  button.chip[data-f="to"]{color:var(--c-to);}
+  button.chip[data-f="shiku"]{color:var(--c-shiku);}
+  button.chip[data-f="kaisha"]{color:var(--c-kaisha);}
+  button.chip.on{background:currentColor;}
+  button.chip.on span{color:#fff;}
+
+  /* ---------- timeline ---------- */
+  main{padding:8px 0 0;}
+  .phase{position:relative; padding:44px 0 8px;}
+  .phase + .phase{border-top:1px dashed var(--rule);}
+
+  .phase-head{display:flex; gap:18px; align-items:baseline; margin-bottom:22px;}
+  .tick{
+    font-family:var(--mono); font-size:12px; font-weight:700;
+    letter-spacing:.04em; color:#fff; background:var(--ink);
+    padding:4px 9px; white-space:nowrap; flex:none;
+  }
+  .phase-head h2{
+    font-family:var(--disp); font-weight:700;
+    font-size:clamp(19px,3.2vw,25px); margin:0; line-height:1.4;
+  }
+  .phase-head .sub{display:block; font-family:var(--body); font-weight:400; font-size:12.5px; color:var(--ink-60); letter-spacing:.03em; margin-top:2px;}
+
+  .items{
+    position:relative;
+    padding-left:26px;
+    border-left:1px solid var(--rule);
+  }
+  @media (max-width:640px){ .items{padding-left:16px;} }
+
+  .card{
+    position:relative;
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+    padding:20px 22px;
+    margin-bottom:14px;
+  }
+  .card::before{
+    content:"";
+    position:absolute; left:-27px; top:26px;
+    width:9px; height:9px; border-radius:50%;
+    background:var(--paper); border:2px solid var(--dot,var(--ink-30));
+  }
+  @media (max-width:640px){ .card::before{left:-21px;} .card{padding:16px 15px;} }
+  .card[data-cat="kuni"]{--dot:var(--c-kuni);}
+  .card[data-cat="to"]{--dot:var(--c-to);}
+  .card[data-cat="shiku"]{--dot:var(--c-shiku);}
+  .card[data-cat="kaisha"]{--dot:var(--c-kaisha);}
+  .card.hide{display:none;}
+
+  .badge{
+    display:inline-block; font-family:var(--mono); font-size:10.5px;
+    letter-spacing:.1em; padding:2px 8px; margin-bottom:9px;
+    color:#fff; background:var(--dot,var(--ink));
+  }
+  .card h3{
+    font-family:var(--disp); font-size:18px; font-weight:700;
+    margin:0 0 12px; line-height:1.5;
+  }
+  .card h3 .en{font-family:var(--mono); font-size:11px; font-weight:400; color:var(--ink-30); letter-spacing:.06em; display:block; margin-top:1px;}
+
+  .figure{
+    display:flex; flex-wrap:wrap; gap:10px 26px;
+    padding:12px 14px; margin:0 0 13px;
+    background:var(--paper);
+    border-left:2px solid var(--dot,var(--ink));
+  }
+  .figure div{min-width:0;}
+  .figure dt{font-size:10.5px; letter-spacing:.1em; color:var(--ink-60); font-family:var(--mono); margin-bottom:1px;}
+  .figure dd{margin:0; font-family:var(--mono); font-weight:700; font-size:17px; letter-spacing:-.01em; line-height:1.4;}
+  .figure dd small{font-family:var(--body); font-weight:500; font-size:12px; letter-spacing:0; color:var(--ink-60); display:block;}
+
+  dl.meta{margin:0; font-size:13.5px;}
+  dl.meta > div{display:grid; grid-template-columns:6.4em 1fr; gap:0 12px; padding:5px 0; border-top:1px solid var(--rule);}
+  dl.meta > div:first-child{border-top:none;}
+  dl.meta dt{color:var(--ink-60); font-size:12px; letter-spacing:.04em; padding-top:2px;}
+  dl.meta dd{margin:0;}
+  @media (max-width:520px){ dl.meta > div{grid-template-columns:1fr; gap:0;} dl.meta dt{padding-top:0;} }
+
+  .flag{
+    margin-top:11px; padding:9px 12px; font-size:12.5px; line-height:1.75;
+    background:#FFF8E8; border:1px solid #EADFC0; color:#6B5628;
+  }
+  .flag b{color:#4E3E17;}
+
+  /* ---------- table ---------- */
+  section.block{padding:52px 0; border-top:1px solid var(--rule);}
+  section.block h2{
+    font-family:var(--disp); font-size:clamp(20px,3.4vw,27px); margin:0 0 6px; font-weight:700;
+  }
+  section.block .sub{color:var(--ink-60); font-size:13px; margin:0 0 22px;}
+  .tbl-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch;}
+  table{border-collapse:collapse; width:100%; min-width:520px; background:var(--paper-2); font-size:13.5px;}
+  th,td{border:1px solid var(--rule); padding:9px 12px; text-align:left; vertical-align:top;}
+  thead th{background:var(--ink); color:#fff; font-weight:500; font-size:12px; letter-spacing:.06em;}
+  td.num{font-family:var(--mono); font-weight:500; text-align:right; white-space:nowrap;}
+  tfoot td{background:var(--paper); font-weight:700;}
+
+  /* ---------- ask ---------- */
+  .ask{background:var(--paper-2); border:1px solid var(--rule); border-top:3px solid var(--c-shiku); padding:24px;}
+  .ask ol{margin:0; padding-left:1.3em;}
+  .ask li{margin-bottom:9px;}
+  .ask li b{display:block;}
+  .ask li span{color:var(--ink-60); font-size:13px;}
+
+  /* ---------- sources ---------- */
+  .sources{font-size:12.5px; color:var(--ink-60);}
+  .sources ul{list-style:none; padding:0; margin:0; columns:2; column-gap:32px;}
+  @media (max-width:640px){ .sources ul{columns:1;} }
+  .sources li{margin-bottom:6px; break-inside:avoid;}
+  .sources a{color:var(--c-kuni); text-decoration:none; border-bottom:1px solid rgba(44,92,138,.3);}
+  .sources a:hover, .sources a:focus-visible{border-bottom-color:var(--c-kuni);}
+
+  footer{padding:30px 0 60px; border-top:1px solid var(--rule); font-size:12px; color:var(--ink-30); font-family:var(--mono); letter-spacing:.04em;}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow">TOKYO / 2026.08 EDITION</p>
+    <h1>妊娠から育児まで、<br>使える制度の時系列マップ
+      <span class="thin">東京都在住・20代後半／会社員（健康保険・雇用保険加入）を想定</span>
+    </h1>
+    <p class="lede">妊娠がわかった日から復職後まで、国・東京都・区市町村・勤務先の制度を「いつ動くか」の順に並べています。金額・日数・申請できるタイミングをカードごとに記載しました。</p>
+
+    <div class="assume">
+      <h2>この資料の前提</h2>
+      <ul>
+        <li>金額は<b>2026年8月13日時点</b>のもの。雇用保険の上限額は毎年8月1日に改定されます（下記の額は2027年7月31日まで適用）。</li>
+        <li>あなたが<b>勤務先の健康保険・雇用保険に加入している</b>前提です。自営業・フリーランス・公務員は出産手当金／育児休業給付の扱いが変わります。</li>
+        <li>「区市町村」区分の制度は<b>お住まいの区市によって金額・回数・窓口が違います</b>。最終確認は必ずお住まいの自治体サイトで。</li>
+        <li>第1子・単胎・パートナーも雇用保険加入で育休取得、を標準ケースとしています。</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap chips">
+    <span class="label">実施主体でしぼる</span>
+    <button class="chip on" data-f="all"><span>すべて</span></button>
+    <button class="chip" data-f="kuni"><span>国</span></button>
+    <button class="chip" data-f="to"><span>東京都</span></button>
+    <button class="chip" data-f="shiku"><span>区市町村</span></button>
+    <button class="chip" data-f="kaisha"><span>勤務先・法律上の権利</span></button>
+  </div>
+</div>
+
+<main class="wrap">
+
+<!-- ============ PHASE 1 ============ -->
+<section class="phase">
+  <div class="phase-head">
+    <span class="tick">妊娠 6–11週</span>
+    <h2>妊娠がわかったら<span class="sub">最初の窓口は「妊娠届」。ここを起点にほとんどの支援が始まります</span></h2>
+  </div>
+  <div class="items">
+
+    <article class="card" data-cat="shiku">
+      <span class="badge">区市町村</span>
+      <h3>妊娠届の提出・母子健康手帳の交付<span class="en">STEP 00</span></h3>
+      <dl class="figure">
+        <div><dt>費用</dt><dd>0円<small>面談とセット</small></dd></div>
+        <div><dt>もらえるもの</dt><dd>母子手帳<small>＋妊婦健診受診票</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>タイミング</dt><dd>医師に妊娠を確認してもらったらすぐ（心拍確認後が目安）</dd></div>
+        <div><dt>窓口</dt><dd>お住まいの区市町村の保健センター等</dd></div>
+        <div><dt>ポイント</dt><dd>この面談が「妊婦のための支援給付（1回目）」の申請機会も兼ねます。以降の給付はほぼすべてここが起点です。</dd></div>
+      </dl>
+    </article>
+
+    <article class="card" data-cat="kuni">
+      <span class="badge">国</span>
+      <h3>妊婦のための支援給付（1回目）<span class="en">旧・出産応援給付金</span></h3>
+      <dl class="figure">
+        <div><dt>金額</dt><dd>50,000円<small>所得制限なし</small></dd></div>
+        <div><dt>申請</dt><dd>妊娠届出時<small>妊婦給付認定申請</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>タイミング</dt><dd>妊婦給付認定の申請時。振込まで2〜3か月かかる自治体もあります</dd></div>
+        <div><dt>受取方法</dt><dd>現金振込またはギフト（自治体により選択制）</dd></div>
+        <div><dt>ポイント</dt><dd>2025年4月から法律に基づく制度になりました。同じ妊娠で他の自治体からすでに受給していると対象外です。</dd></div>
+      </dl>
+    </article>
+
+    <article class="card" data-cat="shiku">
+      <span class="badge">区市町村</span>
+      <h3>妊婦健康診査の費用助成<span class="en">受診票14回分＋α</span></h3>
+      <dl class="figure">
+        <div><dt>助成回数</dt><dd>14回<small>＋超音波1回・子宮頸がん検診1回</small></dd></div>
+        <div><dt>助成額の目安</dt><dd>約8〜10万円<small>相当（自治体差あり）</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>タイミング</dt><dd>母子手帳と同時に受診票を受け取り、健診のたびに窓口で提出</dd></div>
+        <div><dt>健診の目安</dt><dd>23週まで4週に1回／24〜35週は2週に1回／36週〜は毎週</dd></div>
+        <div><dt>注意</dt><dd>里帰り出産などで都外・受診票が使えない医療機関にかかった場合は、<b>いったん自費で払って後日還付申請</b>（領収書は必ず保管）。</dd></div>
+      </dl>
+    </article>
+
+    <article class="card" data-cat="to">
+      <span class="badge">東京都</span>
+      <h3>育児パッケージ（妊娠時のギフト）<span class="en">赤ちゃんファースト事業の一部</span></h3>
+      <dl class="figure">
+        <div><dt>金額</dt><dd>10,000円相当<small>育児用品等のギフト</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>タイミング</dt><dd>妊娠届出・面談時に区市町村から案内</dd></div>
+        <div><dt>ポイント</dt><dd>都の事業ですが、妊娠時分は区市町村経由で配布されます。</dd></div>
+      </dl>
+    </article>
+
+    <article class="card" data-cat="kaisha">
+      <span class="badge">勤務先</span>
+      <h3>会社への妊娠報告と、そこで発生する権利<span class="en">母性健康管理措置</span></h3>
+      <dl class="figure">
+        <div><dt>会社の義務</dt><dd>個別周知<small>産休・育休制度の説明と意向確認</small></dd></div>
+        <div><dt>あなたの権利</dt><dd>時差通勤等<small>医師の指導があれば請求できる</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>タイミング</dt><dd>安定期前後が一般的。ただし通勤緩和や休憩が必要なら早めに</dd></div>
+        <div><dt>使える手段</dt><dd>「母性健康管理指導事項連絡カード（母健連絡カード）」を医師に書いてもらうと、時差通勤・勤務時間短縮・休業などを会社に請求できます</dd></div>
+        <div><dt>その他</dt><dd>妊婦健診を受けるための時間確保も会社の義務。妊娠・出産を理由とする不利益取扱いは法律で禁止されています。</dd></div>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ PHASE 2 ============ -->
+<section class="phase">
+  <div class="phase-head">
+    <span class="tick">妊娠 20–34週</span>
+    <h2>中期〜後期にやっておくこと<span class="sub">出産費用の支払い方法と、保活のスケジュールを決める時期</span></h2>
+  </div>
+  <div class="items">
+
+    <article class="card" data-cat="kuni">
+      <span class="badge">国</span>
+      <h3>妊婦のための支援給付（2回目）<span class="en">旧・子育て応援給付金</span></h3>
+      <dl class="figure">
+        <div><dt>金額</dt><dd>50,000円<small>× 妊娠しているこどもの人数</small></dd></div>
+        <div><dt>申請</dt><dd>妊娠32週〜<small>出産予定日の8週間前以降</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>タイミング</dt><dd>出産予定日の8週間前以降に「胎児の数の届出」。<b>ただし自治体によっては出産後の赤ちゃん訪問時にまとめて申請</b>する運用です</dd></div>
+        <div><dt>多胎の場合</dt><dd>双子なら10万円、三つ子なら15万円（1回目5万円と合わせて双子で計15万円）</dd></div>
+      </dl>
+    </article>
+
+    <article class="card" data-cat="kuni">
+      <span class="badge">国</span>
+      <h3>出産育児一時金「直接支払制度」の手続き<span class="en">窓口での立替を防ぐ</span></h3>
+      <dl class="figure">
+        <div><dt>一時金</dt><dd>500,000円<small>こども1人につき</small></dd></div>
+        <div><dt>手続き</dt><dd>出産する医療機関で<small>合意文書にサイン</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>タイミング</dt><dd>入院・分娩予約の頃（妊娠後期）に医療機関から案内があります</dd></div>
+        <div><dt>効果</dt><dd>健保から医療機関へ直接50万円が支払われるため、退院時の支払いは<b>差額のみ</b>。出産費用が50万円未満なら差額を健保に請求して受け取れます</dd></div>
+        <div><dt>例外</dt><dd>産科医療補償制度に加入していない医療機関等での出産は48.8万円</dd></div>
+      </dl>
+      <p class="flag"><b>今後の見通し：</b>正常分娩の自己負担をなくす改正健康保険法が2026年5月29日に成立しました。ただし施行は公布後2年以内で、実際の運用開始は早くて2027年度、現実的には2028年度ごろと見られています。今回の出産では従来どおり一時金50万円が基本と考えてください。</p>
+    </article>
+
+    <article class="card" data-cat="shiku">
+      <span class="badge">区市町村</span>
+      <h3>保育所の利用申込みスケジュール確認<span class="en">育休延長の可否にも直結</span></h3>
+      <dl class="figure">
+        <div><dt>4月入所の申込</dt><dd>前年10〜12月<small>自治体により差あり</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>タイミング</dt><dd>出産前に募集要項を入手し、いつ・どこに申し込むかを決めておく</dd></div>
+        <div><dt>重要</dt><dd>育児休業給付金を1歳以降に延長するには<b>「保育所に申し込んだが入れなかった」証明（入所保留通知書）</b>が必須。申込を忘れると延長できません。2025年4月から要件が厳しくなっています（下記「育休の延長」参照）。</dd></div>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ PHASE 3 ============ -->
+<section class="phase">
+  <div class="phase-head">
+    <span class="tick">産前 42日</span>
+    <h2>産前休業に入る<span class="sub">給料は止まりますが、健康保険から手当が出て社会保険料も免除されます</span></h2>
+  </div>
+  <div class="items">
+
+    <article class="card" data-cat="kaisha">
+      <span class="badge">法律上の権利</span>
+      <h3>産前休業<span class="en">労働基準法65条</span></h3>
+      <dl class="figure">
+        <div><dt>日数</dt><dd>42日<small>多胎妊娠は98日</small></dd></div>
+        <div><dt>取得方法</dt><dd>本人の請求<small>出産予定日から逆算</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>タイミング</dt><dd>出産予定日の6週間前から。請求しなければ働き続けることも可能です</dd></div>
+        <div><dt>ずれた場合</dt><dd>出産が予定日より遅れた分も産前休業として扱われます（その分は産後休業が削られません）</dd></div>
+      </dl>
+    </article>
+
+    <article class="card" data-cat="kuni">
+      <span class="badge">健康保険</span>
+      <h3>出産手当金<span class="en">給与のおよそ3分の2</span></h3>
+      <dl class="figure">
+        <div><dt>対象日数</dt><dd>最大98日<small>産前42日＋産後56日</small></dd></div>
+        <div><dt>1日あたり</dt><dd>標準報酬日額 × 2/3<small>支給開始日前12か月の平均で算定</small></dd></div>
+        <div><dt>月収26万円なら</dt><dd>約57万円<small>98日分の目安</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>申請できる時期</dt><dd>産後休業が明けてから<b>まとめて1回</b>で申請するのが一般的（産前・産後を分けて申請することも可）</dd></div>
+        <div><dt>申請先</dt><dd>勤務先経由で健康保険（協会けんぽ・健保組合）。申請書に医師・助産師の証明欄と会社の証明欄があります</dd></div>
+        <div><dt>期限</dt><dd>時効は2年。振込は申請から1〜2か月後が目安なので、産後しばらく無収入になる前提で貯金を用意しておくと安心です</dd></div>
+        <div><dt>注意</dt><dd>会社から給与が出ている期間は、その分が調整されます。国民健康保険（自営業・フリーランス）にはこの制度がありません。</dd></div>
+      </dl>
+    </article>
+
+    <article class="card" data-cat="kuni">
+      <span class="badge">国</span>
+      <h3>産前産後休業中の社会保険料免除<span class="en">健康保険料・厚生年金保険料</span></h3>
+      <dl class="figure">
+        <div><dt>免除額</dt><dd>全額<small>本人負担分・会社負担分とも</small></dd></div>
+        <div><dt>月収26万円なら</dt><dd>約3.7万円/月<small>の負担がゼロに</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>申請</dt><dd>会社が「産前産後休業取得者申出書」を年金事務所へ提出。<b>休業中〜終了後1か月以内</b></dd></div>
+        <div><dt>効果</dt><dd>免除期間も<b>保険料を納めたものとして年金額に反映</b>されます（将来の年金は減りません）</dd></div>
+        <div><dt>自営業の方</dt><dd>国民年金は産前産後4か月分の保険料が免除、国民健康保険も産前産後期間の保険料が減額されます（別途届出が必要）</dd></div>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ PHASE 4 ============ -->
+<section class="phase">
+  <div class="phase-head">
+    <span class="tick">出産</span>
+    <h2>出産・退院のとき<span class="sub">期限が短い届出が集中します。出生届と児童手当は特に注意</span></h2>
+  </div>
+  <div class="items">
+
+    <article class="card" data-cat="kuni">
+      <span class="badge">健康保険</span>
+      <h3>出産育児一時金の受取<span class="en">直接支払制度なら差額精算のみ</span></h3>
+      <dl class="figure">
+        <div><dt>金額</dt><dd>500,000円<small>こども1人につき／双子なら100万円</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>タイミング</dt><dd>直接支払制度なら退院時に自動精算。費用が50万円未満だった場合の<b>差額請求は出産後</b>に健保へ</dd></div>
+        <div><dt>直接支払を使わない場合</dt><dd>全額をいったん立て替え、産後に健保へ請求（時効2年）</dd></div>
+      </dl>
+    </article>
+
+    <article class="card" data-cat="kuni">
+      <span class="badge">健康保険</span>
+      <h3>帝王切開・切迫早産などになった場合<span class="en">高額療養費・限度額適用</span></h3>
+      <dl class="figure">
+        <div><dt>自己負担の上限</dt><dd>85,800円+α<small>年収約370〜770万円の区分／月あたり</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>ポイント</dt><dd>正常分娩は保険適用外ですが、帝王切開・吸引分娩・切迫早産の入院などは<b>保険適用</b>になり、高額療養費の対象です</dd></div>
+        <div><dt>事前手続き</dt><dd>マイナ保険証の利用登録、または限度額適用認定証の事前取得で、窓口負担を上限額までに抑えられます</dd></div>
+        <div><dt>2026年8月改定</dt><dd>2026年8月診療分から自己負担限度額が引き上げ（一般所得区分で80,100円→85,800円）。あわせて年間上限が新設されています</dd></div>
+        <div><dt>あわせて</dt><dd>民間の医療保険に入っていれば手術給付金・入院給付金の対象になることが多いので、加入先に確認を</dd></div>
+      </dl>
+    </article>
+
+    <article class="card" data-cat="shiku">
+      <span class="badge">区市町村</span>
+      <h3>出生届・こどもの健康保険加入・医療証申請<span class="en">期限が最も短いグループ</span></h3>
+      <dl class="figure">
+        <div><dt>出生届</dt><dd>14日以内<small>出生日を含む</small></dd></div>
+        <div><dt>児童手当</dt><dd>15日以内<small>出生日の翌日から</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>まとめてやること</dt><dd>①出生届 ②児童手当の認定請求 ③こどもを健康保険の被扶養者に追加（勤務先経由） ④子ども医療費助成（マル乳）の医療証申請</dd></div>
+        <div><dt>注意</dt><dd>児童手当は<b>15日を過ぎると原則として申請の翌月分から</b>になり、遅れた月分はもらえません。里帰り中でも郵送申請が可能かを事前に確認しておくと安心です</dd></div>
+      </dl>
+    </article>
+
+    <article class="card" data-cat="kaisha">
+      <span class="badge">法律上の権利</span>
+      <h3>産後休業<span class="en">労働基準法65条2項</span></h3>
+      <dl class="figure">
+        <div><dt>日数</dt><dd>56日<small>出産日の翌日から8週間</small></dd></div>
+        <div><dt>性質</dt><dd>就業禁止<small>本人が希望しても働けない</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>例外</dt><dd>産後6週間を過ぎたあと、本人が請求し医師が支障なしと認めた業務には就業可能</dd></div>
+        <div><dt>この後</dt><dd>産後休業の翌日（＝出生日から58日目）から育児休業に入るのが標準的な流れです</dd></div>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ PHASE 5 ============ -->
+<section class="phase">
+  <div class="phase-head">
+    <span class="tick">産後 0–4か月</span>
+    <h2>産後の給付ラッシュ<span class="sub">東京都の支援が最も厚い時期。申請の取りこぼしに注意</span></h2>
+  </div>
+  <div class="items">
+
+    <article class="card" data-cat="to">
+      <span class="badge">東京都</span>
+      <h3>赤ちゃんファーストギフト ＋ 赤ちゃんファースト＋（プラス）<span class="en">東京都出産・子育て応援事業</span></h3>
+      <dl class="figure">
+        <div><dt>金額</dt><dd>130,000円相当<small>10万円＋プラス3万円</small></dd></div>
+        <div><dt>プラスの対象</dt><dd>2026年1月1日〜2027年3月31日生まれ<small>追加手続き不要</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>申請できる時期</dt><dd>出生後。<b>018サポートと同時に1回で申請できます</b></dd></div>
+        <div><dt>期限（2026年度生まれ）</dt><dd>申請期限 2027年9月15日／専用サイトの初回登録期限 2028年1月31日</dd></div>
+        <div><dt>受取方法</dt><dd>ギフトカードが届き、専用サイトで育児用品・家事代行・ベビーシッター等と交換。<b>ポイントの有効期限は登録日から6か月</b>なので、使う目処を立ててから登録を</dd></div>
+        <div><dt>多胎の場合</dt><dd>こども1人につき支給。双子なら26万円相当</dd></div>
+      </dl>
+    </article>
+
+    <article class="card" data-cat="to">
+      <span class="badge">東京都</span>
+      <h3>018サポート<span class="en">0〜18歳への月額給付</span></h3>
+      <dl class="figure">
+        <div><dt>金額</dt><dd>5,000円/月<small>年間最大60,000円・所得制限なし</small></dd></div>
+        <div><dt>2026年度の振込</dt><dd>年3回<small>8月／12月／2027年4月</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>申請できる時期</dt><dd>出生後いつでも。支給回ごとに申請期限があり、期限を過ぎても<b>次回以降にさかのぼって支給</b>されます</dd></div>
+        <div><dt>対象</dt><dd>0歳から18歳到達後最初の3月31日まで。各月1日時点で都内在住かどうかで判定</dd></div>
+        <div><dt>継続</dt><dd>一度申請すれば原則として翌年度以降の再申請は不要</dd></div>
+      </dl>
+    </article>
+
+    <article class="card" data-cat="to">
+      <span class="badge">東京都</span>
+      <h3>子育て応援＋（プラス）<span class="en">2026年度の臨時給付</span></h3>
+      <dl class="figure">
+        <div><dt>金額</dt><dd>11,000円<small>こども1人・1回限り</small></dd></div>
+        <div><dt>申請</dt><dd>不要<small>018サポートの仕組みで自動支給</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>対象</dt><dd>2026年2月2日〜2027年4月1日の期間内で0〜14歳のこども。2026年4月13日から支給開始</dd></div>
+        <div><dt>注意</dt><dd>物価高対策の臨時措置で、毎年あるものではありません</dd></div>
+      </dl>
+    </article>
+
+    <article class="card" data-cat="kuni">
+      <span class="badge">国</span>
+      <h3>児童手当<span class="en">高校生年代まで・所得制限なし</span></h3>
+      <dl class="figure">
+        <div><dt>0〜3歳未満</dt><dd>15,000円/月</dd></div>
+        <div><dt>3歳〜18歳年度末</dt><dd>10,000円/月</dd></div>
+        <div><dt>第3子以降</dt><dd>30,000円/月<small>年齢を問わず</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>申請</dt><dd>出生日の翌日から15日以内に認定請求（区市町村。公務員は勤務先）</dd></div>
+        <div><dt>支給</dt><dd>偶数月（2・4・6・8・10・12月）に2か月分ずつ</dd></div>
+        <div><dt>第3子の数え方</dt><dd>22歳年度末までのこどもをカウントに含めます（大学生の兄姉も第1子として数える）</dd></div>
+      </dl>
+    </article>
+
+    <article class="card" data-cat="shiku">
+      <span class="badge">区市町村</span>
+      <h3>こんにちは赤ちゃん訪問／産後ケア事業<span class="en">現金以外の支援</span></h3>
+      <dl class="figure">
+        <div><dt>訪問</dt><dd>生後4か月まで<small>無料</small></dd></div>
+        <div><dt>産後ケア</dt><dd>宿泊・日帰り・訪問<small>自己負担は自治体により異なる</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>タイミング</dt><dd>訪問時に「妊婦のための支援給付（2回目）」や赤ちゃんファーストの申請書を渡す自治体が多いです</dd></div>
+        <div><dt>産後ケア</dt><dd>助産師のいる施設で休養・授乳相談ができる制度。利用回数の上限や1回あたりの自己負担額（数千円程度が中心）は区市町村ごとに違うため、<b>妊娠中に予約方法を確認しておく</b>のがおすすめ</dd></div>
+      </dl>
+    </article>
+
+    <article class="card" data-cat="shiku">
+      <span class="badge">区市町村</span>
+      <h3>子ども医療費助成（マル乳）<span class="en">18歳年度末まで続く</span></h3>
+      <dl class="figure">
+        <div><dt>自己負担</dt><dd>原則0円<small>保険診療分</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>申請</dt><dd>出生・転入から30日以内に申請するとさかのぼって適用される自治体が多い</dd></div>
+        <div><dt>内容</dt><dd>就学前はマル乳、小中学生はマル子、高校生年代はマル青。多くの区市町村で所得制限なし・自己負担なしですが、<b>一部の自治体では所得制限や一部負担がある</b>ため要確認</dd></div>
+        <div><dt>注意</dt><dd>都外の医療機関では医療証が使えず、いったん自己負担して後日還付請求になります</dd></div>
+      </dl>
+    </article>
+
+    <article class="card" data-cat="kuni">
+      <span class="badge">雇用保険</span>
+      <h3>出生後休業支援給付金<span class="en">2025年4月新設・13%上乗せ</span></h3>
+      <dl class="figure">
+        <div><dt>給付率</dt><dd>+13%<small>育休給付67%に上乗せ＝80%</small></dd></div>
+        <div><dt>日数</dt><dd>最大28日</dd></div>
+        <div><dt>上限額</dt><dd>60,205円<small>28日分</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>条件</dt><dd><b>夫婦ともに14日以上の育休</b>を取得すること。母は産後16週以内、父は産後8週以内の育休が対象期間</dd></div>
+        <div><dt>効果</dt><dd>育休中は社会保険料が免除され給付は非課税なので、この28日間は<b>手取りの10割相当</b>になります</dd></div>
+        <div><dt>申請</dt><dd>原則として育児休業給付金・出生時育児休業給付金と同じ申請書で一体的に申請（勤務先経由でハローワークへ）</dd></div>
+        <div><dt>配偶者が育休不要のケース</dt><dd>配偶者が自営業・無業・公務員以外の理由で育休を取れない場合など、一定の事由に該当すれば配偶者の育休がなくても要件を満たします</dd></div>
+      </dl>
+    </article>
+
+    <article class="card" data-cat="kaisha">
+      <span class="badge">パートナー向け</span>
+      <h3>産後パパ育休（出生時育児休業）と給付金<span class="en">出生時育児休業給付金</span></h3>
+      <dl class="figure">
+        <div><dt>取得できる日数</dt><dd>28日まで<small>出生後8週以内・2回に分割可</small></dd></div>
+        <div><dt>給付率</dt><dd>67%<small>＋出生後休業支援給付13%</small></dd></div>
+        <div><dt>上限額</dt><dd>310,290円<small>28日分・67%部分</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>申請できる時期</dt><dd>子の出生日（予定日前の出生なら予定日）から8週間を経過する日の翌日以降</dd></div>
+        <div><dt>期限</dt><dd>申請開始日から2か月を経過する日の属する月の末日まで</dd></div>
+        <div><dt>就業</dt><dd>労使協定があれば休業中に最大10日（10日超なら80時間）まで就業可能。超えると全期間が不支給になります</dd></div>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ PHASE 6 ============ -->
+<section class="phase">
+  <div class="phase-head">
+    <span class="tick">産後57日 – 1歳</span>
+    <h2>育児休業期間<span class="sub">家計の柱になる育児休業給付金。上限額と申請期限を押さえる</span></h2>
+  </div>
+  <div class="items">
+
+    <article class="card" data-cat="kaisha">
+      <span class="badge">法律上の権利</span>
+      <h3>育児休業<span class="en">育児・介護休業法</span></h3>
+      <dl class="figure">
+        <div><dt>期間</dt><dd>原則1歳まで<small>延長で最長2歳まで</small></dd></div>
+        <div><dt>分割</dt><dd>2回まで<small>夫婦それぞれ</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>申出</dt><dd>原則、休業開始予定日の1か月前まで（産後パパ育休は2週間前まで）</dd></div>
+        <div><dt>パパ・ママ育休プラス</dt><dd>父母がともに育休を取る場合、1歳2か月に達する日まで延長可能（1人あたりの上限は1年）</dd></div>
+      </dl>
+    </article>
+
+    <article class="card" data-cat="kuni">
+      <span class="badge">雇用保険</span>
+      <h3>育児休業給付金<span class="en">180日目まで67%、以降50%</span></h3>
+      <dl class="figure">
+        <div><dt>給付率</dt><dd>67% → 50%<small>育休開始から181日目以降は50%</small></dd></div>
+        <div><dt>月額上限（67%）</dt><dd>332,454円<small>賃金日額上限16,540円×30日</small></dd></div>
+        <div><dt>月額上限（50%）</dt><dd>248,100円</dd></div>
+        <div><dt>月収26万円なら</dt><dd>約160万円<small>1歳までの総額目安</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>初回申請の期限</dt><dd>育児休業開始日から<b>4か月を経過する日の属する月の末日</b>まで（例：7月10日開始→11月30日まで）</dd></div>
+        <div><dt>2回目以降</dt><dd>原則2か月に1回、ハローワークが指定する期間に申請（勤務先経由が原則）</dd></div>
+        <div><dt>振込</dt><dd>支給決定から約1週間。初回入金までは時間が空くので、生活費3〜6か月分を手元に置いておくと安心です</dd></div>
+        <div><dt>税・保険料</dt><dd>給付は<b>非課税</b>、育休中は社会保険料も免除。額面67%でも手取りベースでは約8割の感覚になります</dd></div>
+        <div><dt>就業の上限</dt><dd>1支給単位期間あたり就業10日（10日超なら80時間）以下。超えるとその期間は不支給</dd></div>
+      </dl>
+    </article>
+
+    <article class="card" data-cat="kuni">
+      <span class="badge">国</span>
+      <h3>育児休業中の社会保険料免除<span class="en">健康保険・厚生年金</span></h3>
+      <dl class="figure">
+        <div><dt>免除</dt><dd>全額<small>本人・会社とも</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>申請</dt><dd>会社が「育児休業等取得者申出書」を提出。休業中に手続きを</dd></div>
+        <div><dt>賞与</dt><dd>賞与にかかる保険料は、連続1か月超の育休を取得している場合に免除されます</dd></div>
+      </dl>
+    </article>
+
+    <article class="card" data-cat="kuni">
+      <span class="badge">雇用保険</span>
+      <h3>育休の延長（1歳6か月／2歳まで）<span class="en">2025年4月から要件が厳格化</span></h3>
+      <dl class="figure">
+        <div><dt>延長できる期間</dt><dd>最長2歳<small>1歳6か月→2歳の2段階</small></dd></div>
+        <div><dt>必要な書類</dt><dd>入所保留通知書<small>＋入所申込書の写し＋申告書</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>タイミング</dt><dd>1歳の誕生日の前日までに保育所等の利用申込みを済ませ、<b>1歳到達日の翌日以前を入所希望日</b>にしておく必要があります</dd></div>
+        <div><dt>2025年4月からの新要件</dt><dd>①事前に自治体へ申込み済み ②速やかな職場復帰の意思があるとハローワークが認めること ③1歳到達日の翌日時点で入所見込みがないこと。<b>通所に片道30分以上かかる園ばかりに申し込んでいる場合や、「延長希望」と申込書に書いた場合は認められません</b></dd></div>
+        <div><dt>入所保留通知書</dt><dd>発行日が1歳到達日の翌日の2か月前（4月入所申込は3か月前）以降のものが必要</dd></div>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ PHASE 7 ============ -->
+<section class="phase">
+  <div class="phase-head">
+    <span class="tick">復職後 – 小学校</span>
+    <h2>復職してからの制度<span class="sub">保育料・時短・休暇。東京都は0〜2歳の保育料が第1子から無償です</span></h2>
+  </div>
+  <div class="items">
+
+    <article class="card" data-cat="to">
+      <span class="badge">東京都</span>
+      <h3>保育料の無償化<span class="en">2025年9月から第1子まで拡大</span></h3>
+      <dl class="figure">
+        <div><dt>0〜2歳児</dt><dd>無償<small>第1子から・所得制限なし（東京都）</small></dd></div>
+        <div><dt>3〜5歳児</dt><dd>無償<small>国の幼児教育・保育の無償化</small></dd></div>
+        <div><dt>負担軽減の目安</dt><dd>年40〜60万円</dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>対象</dt><dd>認可保育所・認定こども園・地域型保育事業など。認証保育所・認可外は自治体ごとの補助制度（上限額が設定されています）</dd></div>
+        <div><dt>手続き</dt><dd>原則不要（保育料の決定に自動反映）。認可外等の補助は申請が必要な場合あり</dd></div>
+        <div><dt>別途かかる費用</dt><dd>3〜5歳児の給食費（副食費）、行事費、延長保育料などは自己負担。副食費に独自助成をしている区市町村もあります</dd></div>
+      </dl>
+    </article>
+
+    <article class="card" data-cat="kuni">
+      <span class="badge">雇用保険</span>
+      <h3>育児時短就業給付金<span class="en">2025年4月新設</span></h3>
+      <dl class="figure">
+        <div><dt>給付率</dt><dd>時短後賃金の10%<small>最大</small></dd></div>
+        <div><dt>対象</dt><dd>2歳未満の子<small>を養育する時短勤務</small></dd></div>
+        <div><dt>支給限度額</dt><dd>484,121円<small>2026年8月1日以降</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>趣旨</dt><dd>時短勤務で下がった賃金を一部補う制度。<b>減額分を全額補うものではありません</b></dd></div>
+        <div><dt>申請</dt><dd>勤務先経由でハローワークへ。時短就業を開始したら早めに会社の人事へ相談を</dd></div>
+        <div><dt>注意</dt><dd>時短後の賃金が支給限度額（484,121円）以上の月は支給されません</dd></div>
+      </dl>
+    </article>
+
+    <article class="card" data-cat="kaisha">
+      <span class="badge">法律上の権利</span>
+      <h3>短時間勤務・残業免除・深夜業の制限<span class="en">2025年4月から対象拡大</span></h3>
+      <dl class="figure">
+        <div><dt>短時間勤務</dt><dd>3歳まで<small>原則1日6時間</small></dd></div>
+        <div><dt>所定外労働の制限</dt><dd>小学校就学前まで<small>2025年4月に3歳未満から拡大</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>請求方法</dt><dd>いずれも本人の請求。会社は正当な理由なく拒めません</dd></div>
+        <div><dt>その他</dt><dd>時間外労働の制限（月24時間・年150時間以内）、深夜業の制限も小学校就学前まで請求できます</dd></div>
+      </dl>
+    </article>
+
+    <article class="card" data-cat="kaisha">
+      <span class="badge">法律上の権利</span>
+      <h3>子の看護等休暇<span class="en">2025年4月に大幅拡充</span></h3>
+      <dl class="figure">
+        <div><dt>日数</dt><dd>年5日<small>こども2人以上なら年10日</small></dd></div>
+        <div><dt>対象年齢</dt><dd>小学校3年生修了まで<small>小学校就学前から拡大</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>使える理由</dt><dd>病気・けが・予防接種・健康診断に加え、2025年4月から<b>学級閉鎖等（感染症による学校の休業）、入園式・卒園式・入学式</b>も対象に</dd></div>
+        <div><dt>取得単位</dt><dd>時間単位で取得可能。勤続6か月未満の労働者を除外できる規定は廃止されました</dd></div>
+        <div><dt>注意</dt><dd>運動会や授業参観は法律上の取得事由には含まれません（会社が独自に上乗せするのは可）</dd></div>
+      </dl>
+    </article>
+
+    <article class="card" data-cat="kaisha">
+      <span class="badge">法律上の権利</span>
+      <h3>柔軟な働き方を実現するための措置<span class="en">2025年10月施行</span></h3>
+      <dl class="figure">
+        <div><dt>対象</dt><dd>3歳〜小学校就学前<small>のこどもを養育する労働者</small></dd></div>
+        <div><dt>選べる数</dt><dd>会社が2つ以上用意<small>労働者は1つ選択</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>選択肢</dt><dd>①始業時刻等の変更（フレックス・時差出勤） ②テレワーク等（月10日以上） ③保育施設の設置運営等 ④養育両立支援休暇（年10日以上・時間単位可） ⑤短時間勤務制度</dd></div>
+        <div><dt>会社の義務</dt><dd>こどもが3歳になる前に、利用できる措置を個別に説明し意向を確認することが義務化されています。<b>説明がなければこちらから聞いてよい</b>制度です</dd></div>
+      </dl>
+    </article>
+
+    <article class="card" data-cat="kuni">
+      <span class="badge">国（税）</span>
+      <h3>医療費控除<span class="en">確定申告で還付</span></h3>
+      <dl class="figure">
+        <div><dt>控除の下限</dt><dd>年10万円超<small>総所得200万円未満は所得の5%超</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>対象になるもの</dt><dd>妊婦健診の自己負担分、分娩・入院費、通院のための公共交通費、産後の通院など（世帯で合算可）</dd></div>
+        <div><dt>差し引くもの</dt><dd>出産育児一時金、高額療養費、民間保険の給付金は医療費から差し引いて計算します</dd></div>
+        <div><dt>タイミング</dt><dd>出産した年の翌年に確定申告（5年以内ならさかのぼって申告可）。領収書は保管しておいてください</dd></div>
+      </dl>
+    </article>
+
+    <article class="card" data-cat="kuni">
+      <span class="badge">雇用保険</span>
+      <h3>【退職する場合】失業給付の受給期間延長<span class="en">最長4年まで</span></h3>
+      <dl class="figure">
+        <div><dt>延長できる期間</dt><dd>最長3年<small>本来の1年＋3年＝最長4年</small></dd></div>
+      </dl>
+      <dl class="meta">
+        <div><dt>タイミング</dt><dd>退職後、働けない状態が30日を超えた日以降に速やかにハローワークへ申請</dd></div>
+        <div><dt>効果</dt><dd>育児で求職活動ができない間、失業給付の受給権を先送りできます。落ち着いてから受給を開始できます</dd></div>
+      </dl>
+    </article>
+
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 試算 ============ -->
+<section class="block">
+  <div class="wrap">
+    <h2>1歳までにいくら受け取れるか（概算）</h2>
+    <p class="sub">月収26万円・単胎第1子・東京都在住・産後57日目から1歳まで育休、パートナーも14日以上の育休を取得した場合のモデルです。実際の額は標準報酬月額・自治体・出産日により変わります。</p>
+    <div class="tbl-scroll">
+      <table>
+        <thead>
+          <tr><th>制度</th><th>時期</th><th style="text-align:right">金額（目安）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>妊婦健診の費用助成</td><td>妊娠中</td><td class="num">約 90,000 円相当</td></tr>
+          <tr><td>妊婦のための支援給付（1回目＋2回目）</td><td>妊娠届出時／32週以降</td><td class="num">100,000 円</td></tr>
+          <tr><td>育児パッケージ（東京都）</td><td>妊娠届出時</td><td class="num">10,000 円相当</td></tr>
+          <tr><td>出産育児一時金</td><td>出産時</td><td class="num">500,000 円</td></tr>
+          <tr><td>出産手当金（98日分）</td><td>産休明けに申請</td><td class="num">約 566,000 円</td></tr>
+          <tr><td>赤ちゃんファースト＋プラス（東京都）</td><td>産後</td><td class="num">130,000 円相当</td></tr>
+          <tr><td>育児休業給付金（産後57日〜1歳）</td><td>育休中に2か月ごと</td><td class="num">約 1,600,000 円</td></tr>
+          <tr><td>出生後休業支援給付金（28日分）</td><td>育休給付と同時</td><td class="num">約 31,500 円</td></tr>
+          <tr><td>児童手当（0歳の12か月分）</td><td>偶数月</td><td class="num">180,000 円</td></tr>
+          <tr><td>018サポート（12か月分・東京都）</td><td>年3回</td><td class="num">60,000 円</td></tr>
+          <tr><td>子育て応援＋（東京都・2026年度限り）</td><td>申請不要</td><td class="num">11,000 円</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="2">合計（現金・ギフト等）</td><td class="num">約 328 万円</td></tr>
+          <tr><td colspan="2">＋ 産休・育休中の社会保険料免除による負担減</td><td class="num">約 52 万円相当</td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 追加質問 ============ -->
+<section class="block">
+  <div class="wrap">
+    <h2>もう少し正確にするために、教えてほしいこと</h2>
+    <p class="sub">以下が分かると、金額と申請期限を実際のスケジュールに落とし込めます。</p>
+    <div class="ask">
+      <ol>
+        <li><b>お住まいの区市町村</b><span>産後ケアの自己負担額、認可外保育の補助上限、独自の出産祝金など、区市によって数万円〜十数万円の差が出ます。23区は特に上乗せが手厚い自治体があります。</span></li>
+        <li><b>就業形態と加入している健康保険</b><span>会社員（協会けんぽ／健保組合）・公務員・自営業／フリーランス・パートで、出産手当金と育児休業給付の有無が変わります。公務員は共済の別制度になります。</span></li>
+        <li><b>パートナーの有無と就業形態</b><span>出生後休業支援給付金（13%上乗せ）とパパ・ママ育休プラスは、パートナーの育休取得が前提です。</span></li>
+        <li><b>出産予定日</b><span>産前休業の開始日、32週の届出日、育休給付の申請期限をカレンダー化できます。</span></li>
+        <li><b>復職の希望時期と時短の予定</b><span>1歳復職か、延長を狙うか、時短にするかで育児時短就業給付金や保活のスケジュールが変わります。</span></li>
+        <li><b>おおよその月収（標準報酬月額）</b><span>出産手当金・育児休業給付金は月収比例です。伝えていただければ実額で試算します。</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 出典 ============ -->
+<section class="block sources">
+  <div class="wrap">
+    <h2 style="font-family:var(--disp); color:var(--ink);">主な出典</h2>
+    <p class="sub">数値は各公式資料に基づきます。制度は変更されるため、申請前に最新情報をご確認ください。</p>
+    <ul>
+      <li><a href="https://www.mhlw.go.jp/content/11600000/001461102.pdf">厚生労働省「育児休業等給付の内容と支給申請手続」2026年8月1日改訂版</a></li>
+      <li><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000158500.html">厚生労働省 育児休業等給付に関するよくあるご質問</a></li>
+      <li><a href="https://www.cfa.go.jp/policies/shussan-kosodate">こども家庭庁 妊婦等包括相談支援事業・妊婦のための支援給付</a></li>
+      <li><a href="https://www.fukushi.metro.tokyo.lg.jp/kodomo/shussan/tokyo_shussankosodateouen">東京都福祉局 東京都出産・子育て応援事業（赤ちゃんファースト）</a></li>
+      <li><a href="https://018support.metro.tokyo.lg.jp/">東京都 018サポート</a></li>
+      <li><a href="https://www.fukushi.metro.tokyo.lg.jp/kodomo/kosodate/018">東京都福祉局 018サポート（令和8年度）</a></li>
+      <li><a href="https://www.fukushi.metro.tokyo.lg.jp/about/soshiki/seifuku/iryojyosei/oshirase/marunyukokoushin">東京都福祉局 マル乳・マル子・マル青医療費助成</a></li>
+      <li><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/000103533.html">厚生労働省 育児・介護休業法（2025年4月・10月改正）</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">作成 2026.08.13 ／ 金額は同日時点。雇用保険の上限額は毎年8月1日、高額療養費の上限額は2026年8月・2027年8月に改定されます。</div>
+</footer>
+
+<script>
+(function(){
+  var chips = document.querySelectorAll('button.chip');
+  var cards = document.querySelectorAll('.card');
+  chips.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      chips.forEach(function(b){ b.classList.remove('on'); });
+      btn.classList.add('on');
+      var f = btn.dataset.f;
+      cards.forEach(function(c){
+        var show = (f === 'all') || (c.dataset.cat === f);
+        c.classList.toggle('hide', !show);
+      });
+      // 表示すべきカードが無いフェーズは畳む
+      document.querySelectorAll('.phase').forEach(function(p){
+        var visible = p.querySelectorAll('.card:not(.hide)').length;
+        p.style.display = visible ? '' : 'none';
+      });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
